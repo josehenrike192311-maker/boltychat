@@ -1,0 +1,53 @@
+function sendMessage(){
+
+let input = document.getElementById("userInput");
+let message = input.value.toLowerCase();
+
+let chatbox = document.getElementById("chatbox");
+
+let userMsg = document.createElement("div");
+userMsg.className = "user-message";
+userMsg.innerText = input.value;
+
+chatbox.appendChild(userMsg);
+
+let response = "";
+
+if(message.includes("ia") && message.includes("trabalho")){
+response = "A Inteligência Artificial está transformando o trabalho ao automatizar tarefas repetitivas e ajudar profissionais a tomar decisões mais rápidas.";
+}
+
+else if(message.includes("emprego")){
+response = "A IA pode substituir algumas tarefas repetitivas, mas também cria novas profissões como cientista de dados, engenheiro de IA e especialista em automação.";
+}
+
+else if(message.includes("produtividade")){
+response = "A IA aumenta a produtividade porque consegue analisar grandes volumes de dados rapidamente e automatizar processos que antes eram manuais.";
+}
+
+else if(message.includes("automação")){
+response = "Automação com IA significa usar sistemas inteligentes para realizar tarefas sem intervenção humana constante, como chatbots e análise automática de dados.";
+}
+
+else if(message.includes("habilidades") || message.includes("aprender")){
+response = "Para trabalhar com IA no futuro é importante desenvolver habilidades como pensamento crítico, análise de dados, criatividade e conhecimento em tecnologia.";
+}
+
+else if(message.includes("futuro do trabalho")){
+response = "O futuro do trabalho será uma colaboração entre humanos e máquinas, onde a IA ajuda na eficiência e os humanos focam em criatividade e decisões estratégicas.";
+}
+
+else{
+response = "Desculpe, ainda estou aprendendo. Pergunte sobre IA, trabalho, emprego ou produtividade.";
+}
+
+let botMsg = document.createElement("div");
+botMsg.className = "bot-message";
+botMsg.innerText = response;
+
+chatbox.appendChild(botMsg);
+
+chatbox.scrollTop = chatbox.scrollHeight;
+
+input.value="";
+}
